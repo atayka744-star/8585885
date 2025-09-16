@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>CRM Chat Assistant</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+  #chat { height: 350px; overflow-y: auto; padding: 10px; border: 1px solid #ccc; }
+  .user-msg { text-align: right; margin: 5px; padding: 5px; background: #d0f0fd; border-radius: 5px; }
+  .bot-msg { text-align: left; margin: 5px; padding: 5px; background: #f0f0f0; border-radius: 5px; }
+  #input-container { display: flex; margin-top: 5px; }
+  #input { flex: 1; padding: 5px; font-size: 14px; }
+  #sendBtn { padding: 5px 10px; font-size: 14px; }
+</style>
+</head>
+<body>
+<div id="chat"></div>
+<div id="input-container">
+  <input type="text" id="input" placeholder="Напиши сообщение..." />
+  <button id="sendBtn">Отправить</button>
+</div>
+<script>
+const responses = [
+  { question: /привет/i, answer: "Привет! Я готов помочь тебе с CRM." },
+  { question: /как настроить/i, answer: "Для настройки нужно зайти в раздел Настройки → Чат." },
+  { question: /помощь/i, answer: "Я могу подсказать по всем разделам CRM, просто задай вопрос." },
+  { question: /.*\?/i, answer: "Хороший вопрос! Давай разберём пошагово." }
+];
+
+document.querySelector('#sendBtn').onclick = () => {
+  const input = document.querySelector('#input').value;
+  if (!input) return;
+  const chat = document.querySelector('#chat');
+
+  // Добавляем сообщение пользователя
+  chat.innerHTML += `<div class="user-msg">${input}</div>`;
+
+  // Ищем подходящий ответ
+  const response = responses.find(r => r.question.test(input));
+  chat.innerHTML += `<div class="bot-msg">${response ? response.answer : "Я подумаю над этим и дам ответ."}</div>`;
+
+  // Скроллим вниз
+  chat.scrollTop = chat.scrollHeight;
+
+  // Очищаем поле ввода
+  document.querySelector('#input').value = '';
+};
+</script>
+</body>
+</html>
